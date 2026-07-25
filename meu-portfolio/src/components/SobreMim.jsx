@@ -89,6 +89,7 @@ function SobreMim({images}){
                         <li><strong>Português:</strong> Fluente</li>
                         <li><strong>Inglês:</strong> Fluente</li>
                         <li><strong>Espanhol:</strong> Iniciante</li>
+                        <li><strong>Libras:</strong> Iniciante</li>
                     </ul>
                     </div>
                     

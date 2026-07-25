@@ -41,7 +41,7 @@ function Contato () {
 
                         <div className="contato-item">
                             <img src={wpp} alt="WhatsApp-icon" />
-                            <a href="https://wa.me/5511943821087" target="_blank" rel="noopener noreferrer">(11) 94382-1087</a>
+                            <a href="https://wa.me/5511919171087" target="_blank" rel="noopener noreferrer">(11) 91917-1087</a>
                         </div>
                     </div>
 
