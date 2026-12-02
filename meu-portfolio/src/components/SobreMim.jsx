@@ -31,11 +31,15 @@ function SobreMim({images}){
                 <h1>Sobre Mim</h1>
 
                 <p>
-                    Olá! Sou a Camila, desenvolvedora front-end apaixonada por criar experiências digitais que unem funcionalidade e beleza. Para mim, programação e design andam sempre juntos — acredito que um bom código também precisa ter uma interface envolvente e convidativa.
+                    Olá! Sou a Camila, desenvolvedora front-end apaixonada por criar experiências digitais funcionais e bonitas. Acredito que programação e design caminham juntos para construir interfaces envolventes.
                 </p>
 
                 <p>
-                    Além do mundo tech, sou uma pessoa apaixonada por muitas outras áreas: adoro desenhar, explorar a confeitaria e me envolver em atividades extracurriculares que desafiem meu olhar. Tenho uma conexão especial com o mundo animal e um lado voluntário muito presente. Já atuei no marketing do CVU (Centro de Voluntariado Universitário), unindo design e propósito social, além de participar de visitas a idosos e crianças. Seja criando interfaces ou dedicando tempo a causas sociais e animais, busco sempre levar empatia e arte para tudo o que faço.
+                    Atualmente sou estagiária de tecnologia na Shopper, onde participo do desenvolvimento de um aplicativo com IA. Uso ferramentas de IA no dia a dia para desenvolver e refatorar código e automatizar tarefas.
+                </p>
+
+                <p>
+                    Além da tecnologia, adoro desenhar, explorar a confeitaria e participar de atividades extracurriculares. Tenho uma conexão especial com os animais e gosto de unir design a causas sociais: já atuei no marketing do CVU (Centro de Voluntariado Universitário) e participei de visitas a idosos e crianças. Busco levar empatia e arte a tudo o que faço.
                 </p>
 
             </div>
@@ -107,7 +111,8 @@ function SobreMim({images}){
                     <div className="info-box skills">
                     <h3>Skills</h3>
                     <ul>
-                        <li> <strong>Front-end:</strong> HTML5, CSS3, JavaScript, React.</li>
+                        <li> <strong>Front-end/Outros:</strong> HTML5, CSS3, JavaScript, React, TypeScript, Node.js.</li>
+                        <li><strong>IA:</strong> Claude Code, Claude Cowork, OpenAI Codex.</li>
                         <li><strong>Design:</strong> Figma, Canva, Photoshop/GIMP.</li>
                         <li><strong>Ferramentas:</strong> Git, GitHub, VS Code.</li>
                     </ul>

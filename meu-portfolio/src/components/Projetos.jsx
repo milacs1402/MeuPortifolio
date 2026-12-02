@@ -19,6 +19,7 @@ function Projetos() {
                     images={project.images}
                     githubLink={project.githubLink}
                     techs={project.techs}
+                    isPrivate={project.isPrivate}
                 />
                 ))}
 

@@ -3,7 +3,7 @@ import roundIconGit from '/assets/RoundGitIcon.png'
 import setaE from '/assets/setaE.png'
 import setaD from '/assets/setaD.png'
 
-function ProjectCard({title, description, image, images, githubLink, techs}) {
+function ProjectCard({title, description, image, images, githubLink, techs, isPrivate}) {
     
     // estado pra controlar qual imagem tá sendo mostrada (começa na 0)
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -38,11 +38,14 @@ function ProjectCard({title, description, image, images, githubLink, techs}) {
                         // Se for vídeo (.mp4)
                         <video 
                             src={imageArray[currentImageIndex]}
+                            poster={image}
                             className="carousel-image"
                             controls
-                            autoPlay
                             muted
                             loop
+                            preload="none"
+                            width="1600"
+                            height="900"
                         />
                     ) : (
                         // Se for imagem
@@ -50,6 +53,9 @@ function ProjectCard({title, description, image, images, githubLink, techs}) {
                             src={imageArray[currentImageIndex]} 
                             alt={`${title} - imagem ${currentImageIndex + 1}`}
                             className="carousel-image"
+                            loading="lazy"
+                            width="1600"
+                            height="900"
                         />
                     )}
                     
@@ -101,9 +107,13 @@ function ProjectCard({title, description, image, images, githubLink, techs}) {
                 </div>
                 )}
                 
-                <a href={githubLink} target="_blank" rel="noopener noreferrer" className="project-link">
-                <span><img src={roundIconGit} alt="ícone GitHub" /></span> Visualizar projeto
-                </a>
+                {githubLink ? (
+                    <a href={githubLink} target="_blank" rel="noopener noreferrer" className="project-link">
+                        <span><img src={roundIconGit} alt="ícone GitHub" /></span> Visualizar projeto
+                    </a>
+                ) : isPrivate ? (
+                    <span className="project-link project-link-private">Repositório privado</span>
+                ) : null}
                 
             </div>
         </div>

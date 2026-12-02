@@ -15,7 +15,7 @@ function Contato () {
 
                 <div className="contato-info">
 
-                    <p>No momento, estou em busca de oportunidades como estagiária ou desenvolvedora júnior.</p>
+                    <p>No momento, estou em busca de oportunidades como trainee ou desenvolvedora júnior, com interesse em IA.</p>
 
                     <div className="line">
                         <span ></span>
@@ -26,7 +26,7 @@ function Contato () {
                     <div className="itens">
                         <div className="contato-item">
                             <img src={pin} alt="localização-img" />
-                            <span>Bauru - SP</span>
+                            <span>São Paulo - SP</span>
                         </div>
 
                         <div className="contato-item">

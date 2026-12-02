@@ -9,6 +9,14 @@ function Hero(){
                 <h1>Prazer,<br />Camila.</h1>
                 <p>Desenvolvedora Front-End</p>
                 <SocialIncons />
+                <a
+                    className="resume-link"
+                    href="/Camila_Silva_CV.docx"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Baixar currículo
+                </a>
             </div>
 
             <div className="hero-img">

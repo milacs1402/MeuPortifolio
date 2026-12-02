@@ -188,6 +188,26 @@ body {
   filter: brightness(0) saturate(100%) invert(18%) sepia(34%) saturate(3755%) hue-rotate(338deg) brightness(87%) contrast(97%);
 }
 
+.resume-link {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.25rem;
+  border: 2px solid var(--vinho);
+  border-radius: 1.5rem;
+  color: var(--off-white);
+  background-color: var(--vinho);
+  text-decoration: none;
+  font-weight: 500;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.resume-link:hover {
+  transform: translateY(-3px);
+  background-color: var(--texto);
+}
+
 /* === SEÇÃO DE SOBRE MIM === */
 
 /* Container Principal */
@@ -411,7 +431,7 @@ body {
   width: 1.5rem;
 }
 
-.project-link::after{ /* esse after cria uma peça de design fantasma que o css pode usar */
+a.project-link::after{ /* esse after cria uma peça de design fantasma que o css pode usar */
     content:'';
     position: absolute;
     left: 0;
@@ -422,8 +442,14 @@ body {
     transition: width 0.3s ease;
 }
 
-.project-link:hover::after{
+a.project-link:hover::after{
     width: 100%;
+}
+
+.project-link-private {
+  width: fit-content;
+  color: var(--texto);
+  font-size: 0.9rem;
 }
 
 /* === CARROSSEL === */
@@ -444,6 +470,8 @@ body {
 .carousel-image {
   width: 100%;
   height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
   display: block;
   transition: opacity 0.3s ease;
 }
@@ -705,6 +733,7 @@ body {
 
   .hero-text p{
     font-size: 1rem;
+    margin-bottom: 2rem;
   }
 
   .hero-img{
@@ -725,6 +754,10 @@ body {
   .social-container img {
     width: 2rem !important;
     height: 2rem !important;
+  }
+
+  .resume-link {
+    margin-top: 1.25rem;
   }
 }
 
@@ -770,7 +803,22 @@ body {
 }
 
 .card-img{
-  width: 250px;
+  width: 100%;
+  max-width: 30rem;
+}
+
+.project-card {
+  width: 100%;
+  padding: 1.5rem;
+  gap: 1.5rem;
+}
+
+.card-content {
+  width: 100%;
+}
+
+.projetos {
+  padding: 1rem;
 }
 
 }
