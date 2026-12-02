@@ -2,8 +2,10 @@ import React from 'react';
 import {useState} from 'react';
 import setaE from '/assets/setaE.png'
 import setaD from '/assets/setaD.png'
+import { useLanguage } from '../context/LanguageContext';
 
 function SobreMim({images}){
+    const { t } = useLanguage();
 
     // estado pra controlar qual imagem tá sendo mostrada (começa na 0)
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -28,19 +30,10 @@ function SobreMim({images}){
         <section className='sobre-mim'>
 
             <div className='sobre-text'>
-                <h1>Sobre Mim</h1>
-
-                <p>
-                    Olá! Sou a Camila, desenvolvedora front-end apaixonada por criar experiências digitais funcionais e bonitas. Acredito que programação e design caminham juntos para construir interfaces envolventes.
-                </p>
-
-                <p>
-                    Atualmente sou estagiária de tecnologia na Shopper, onde participo do desenvolvimento de um aplicativo com IA. Uso ferramentas de IA no dia a dia para desenvolver e refatorar código e automatizar tarefas.
-                </p>
-
-                <p>
-                    Além da tecnologia, adoro desenhar, explorar a confeitaria e participar de atividades extracurriculares. Tenho uma conexão especial com os animais e gosto de unir design a causas sociais: já atuei no marketing do CVU (Centro de Voluntariado Universitário) e participei de visitas a idosos e crianças. Busco levar empatia e arte a tudo o que faço.
-                </p>
+                <h1>{t.about.title}</h1>
+                {t.about.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                ))}
 
             </div>
 
@@ -50,7 +43,7 @@ function SobreMim({images}){
                     
                     <img 
                         src={imageArray[currentImageIndex]} 
-                        alt={`imagens Sobre Mim`}
+                        alt={t.about.imageAlts[currentImageIndex]}
                         className="carousel-image"
                     />
                 
@@ -59,15 +52,17 @@ function SobreMim({images}){
                         <button 
                         className="carousel-button-prev"
                         onClick={prevImage}
+                        aria-label={t.about.previousImage}
                         >
-                            <img src={setaE} alt="seta prev" />
+                            <img src={setaE} alt="" />
                         </button>
                     
                         <button 
                             className="carousel-button-next"
                             onClick={nextImage}
+                            aria-label={t.about.nextImage}
                         >
-                            <img src={setaD} alt="seta next" />
+                            <img src={setaD} alt="" />
                         </button>
                         
                         
@@ -77,6 +72,9 @@ function SobreMim({images}){
                                     key={index}
                                     className={`carousel-dot ${index === currentImageIndex ? 'active' : ''}`}
                                     onClick={() => setCurrentImageIndex(index)}
+                                    aria-label={t.about.showImage
+                                        .replace('{number}', index + 1)
+                                        .replace('{total}', imageArray.length)}
                                 />
                             ))}
                         </div>
@@ -88,33 +86,29 @@ function SobreMim({images}){
                 <div className="info-boxes">
                     
                     <div className="info-box idiomas">
-                    <h3>Idiomas</h3>
+                    <h3>{t.about.languagesTitle}</h3>
                     <ul>
-                        <li><strong>Português:</strong> Fluente</li>
-                        <li><strong>Inglês:</strong> Fluente</li>
-                        <li><strong>Espanhol:</strong> Iniciante</li>
-                        <li><strong>Libras:</strong> Iniciante</li>
+                        {t.about.languages.map(({ name, level }) => (
+                            <li key={name}><strong>{name}:</strong> {level}</li>
+                        ))}
                     </ul>
                     </div>
                     
                     <div className="info-box educacao">
-                    <h3>Educação</h3>
-                    <ul>
-                        <li> 2019 - 2021 <br />Ensino Médio (Agostiniano Mendel/Texas Tech)</li>
-                        <br />
-                        <li>2023 - 2027<br />Bacharelado em Ciência da Computação (Unesp Bauru)</li>
-                        <br />
-                        <li>2026<br />Web Development (Cisco Networking Academy) </li>
+                    <h3>{t.about.educationTitle}</h3>
+                    <ul className="education-list">
+                        {t.about.education.map(({ period, name }) => (
+                            <li key={period}><span>{period}</span><br />{name}</li>
+                        ))}
                     </ul>
                     </div>
 
                     <div className="info-box skills">
-                    <h3>Skills</h3>
+                    <h3>{t.about.skillsTitle}</h3>
                     <ul>
-                        <li> <strong>Front-end/Outros:</strong> HTML5, CSS3, JavaScript, React, TypeScript, Node.js.</li>
-                        <li><strong>IA:</strong> Claude Code, Claude Cowork, OpenAI Codex.</li>
-                        <li><strong>Design:</strong> Figma, Canva, Photoshop/GIMP.</li>
-                        <li><strong>Ferramentas:</strong> Git, GitHub, VS Code.</li>
+                        {t.about.skills.map(({ label, items }) => (
+                            <li key={label}><strong>{label}:</strong> {items}</li>
+                        ))}
                     </ul>
                     </div>
                     

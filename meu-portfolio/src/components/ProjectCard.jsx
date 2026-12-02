@@ -2,8 +2,10 @@ import React, {useState} from 'react';
 import roundIconGit from '/assets/RoundGitIcon.png'
 import setaE from '/assets/setaE.png'
 import setaD from '/assets/setaD.png'
+import { useLanguage } from '../context/LanguageContext';
 
 function ProjectCard({title, description, image, images, githubLink, techs, isPrivate}) {
+    const { t } = useLanguage();
     
     // estado pra controlar qual imagem tá sendo mostrada (começa na 0)
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -40,6 +42,7 @@ function ProjectCard({title, description, image, images, githubLink, techs, isPr
                             src={imageArray[currentImageIndex]}
                             poster={image}
                             className="carousel-image"
+                            aria-label={t.projects.demoVideo.replace('{title}', title)}
                             controls
                             muted
                             loop
@@ -51,7 +54,9 @@ function ProjectCard({title, description, image, images, githubLink, techs, isPr
                         // Se for imagem
                         <img 
                             src={imageArray[currentImageIndex]} 
-                            alt={`${title} - imagem ${currentImageIndex + 1}`}
+                            alt={t.projects.screenshotAlt
+                                .replace('{number}', currentImageIndex + 1)
+                                .replace('{title}', title)}
                             className="carousel-image"
                             loading="lazy"
                             width="1600"
@@ -66,15 +71,17 @@ function ProjectCard({title, description, image, images, githubLink, techs, isPr
                             <button 
                             className="carousel-button-prev"
                             onClick={prevImage}
+                            aria-label={t.projects.previousImage.replace('{title}', title)}
                             >
-                                <img src={setaE} alt="seta prev" />
+                                <img src={setaE} alt="" />
                             </button>
                         
                             <button 
                                 className="carousel-button-next"
                                 onClick={nextImage}
+                                aria-label={t.projects.nextImage.replace('{title}', title)}
                             >
-                                <img src={setaD} alt="seta next" />
+                                <img src={setaD} alt="" />
                             </button>
                             
                             
@@ -84,6 +91,9 @@ function ProjectCard({title, description, image, images, githubLink, techs, isPr
                                         key={index}
                                         className={`carousel-dot ${index === currentImageIndex ? 'active' : ''}`}
                                         onClick={() => setCurrentImageIndex(index)}
+                                        aria-label={t.projects.showImage
+                                            .replace('{number}', index + 1)
+                                            .replace('{title}', title)}
                                     />
                                 ))}
                             </div>
@@ -109,10 +119,10 @@ function ProjectCard({title, description, image, images, githubLink, techs, isPr
                 
                 {githubLink ? (
                     <a href={githubLink} target="_blank" rel="noopener noreferrer" className="project-link">
-                        <span><img src={roundIconGit} alt="ícone GitHub" /></span> Visualizar projeto
+                        <span><img src={roundIconGit} alt="" /></span> {t.projects.viewProject}
                     </a>
                 ) : isPrivate ? (
-                    <span className="project-link project-link-private">Repositório privado</span>
+                    <span className="project-link project-link-private">{t.projects.privateRepository}</span>
                 ) : null}
                 
             </div>

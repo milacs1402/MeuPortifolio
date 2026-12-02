@@ -73,7 +73,8 @@ body {
     gap: 3rem;
 }
 
-.nav-links a{
+.nav-links a,
+.nav-links button{
     text-decoration: none;
     color: var(--texto);
     position: relative; /* precisa pra funciona a barrinha que aparece embaixo da sessão */
@@ -84,11 +85,19 @@ body {
     cursor: pointer;
 }
 
-.nav-links a.active {
+.nav-links button {
+  font-family: inherit;
+  background: none;
+  border: 0;
+}
+
+.nav-links a.active,
+.nav-links button.active {
   position: relative;
 }
 
-.nav-links a.active::after {
+.nav-links a.active::after,
+.nav-links button.active::after {
   content: '';
   position: absolute;
   left: 0;
@@ -97,7 +106,8 @@ body {
   background-color: var(--vinho)
 }
 
-.nav-links a::after{ /* esse after cria uma peça de design fantasma que o css pode usar */
+.nav-links a::after,
+.nav-links button::after{ /* esse after cria uma peça de design fantasma que o css pode usar */
     content:'';
     position: absolute;
     left: 0;
@@ -108,8 +118,20 @@ body {
     transition: width 0.3s ease;
 }
 
-.nav-links a:hover::after{
+.nav-links a:hover::after,
+.nav-links button:hover::after{
     width: 100%;
+}
+
+.language-switch .current {
+  color: var(--vinho);
+  font-weight: 700;
+}
+
+.nav-links a:focus-visible,
+.nav-links button:focus-visible {
+  outline: 2px solid var(--vinho);
+  outline-offset: 4px;
 }
 
 /* === SEÇÃO DO HERO === */
@@ -142,11 +164,19 @@ body {
     margin-bottom: 1rem;
 }
 
-.hero-text p{
+.hero-text .hero-role{
     font-size: 1.5rem;
     margin-top: 0;
     letter-spacing: 2px;
-    margin-bottom: 5rem;
+    margin-bottom: 0.75rem;
+}
+
+.hero-text .hero-tagline{
+    max-width: 32rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: center;
+    margin-bottom: 2rem;
 }
 
 .hero-img img{
@@ -192,7 +222,7 @@ body {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  margin-top: 1.5rem;
+  margin-top: 0;
   padding: 0.75rem 1.25rem;
   border: 2px solid var(--vinho);
   border-radius: 1.5rem;
@@ -201,6 +231,25 @@ body {
   text-decoration: none;
   font-weight: 500;
   transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.hero-projects-link {
+  font: inherit;
+  cursor: pointer;
+  color: var(--vinho);
+  background-color: transparent;
+}
+
+.hero-projects-link:hover {
+  color: var(--off-white);
 }
 
 .resume-link:hover {
@@ -294,7 +343,7 @@ body {
   background-color: var(--verdinho);
   padding: 1rem;
   border-radius: 25px;
-  color: var(--off-white); 
+  color: var(--texto);
   box-shadow: 5px 5px 5px rgb(102, 102, 102);
   transition: all 0.3s ease;
 }
@@ -302,6 +351,7 @@ body {
 .info-box:hover{
   transform: translateY(-0.5rem);
   background-color: var(--vinho);
+  color: var(--off-white);
   box-shadow: 5px 5px 10px rgb(102, 102, 102);
 }
 
@@ -314,6 +364,14 @@ body {
   list-style: none; /* Tira os pontos da lista */
   padding-left: 4%;
   margin: 0;
+}
+
+.education-list li {
+  margin-bottom: 1rem;
+}
+
+.education-list li:last-child {
+  margin-bottom: 0;
 }
 
 .info-box li strong {
@@ -639,7 +697,7 @@ a.project-link:hover::after{
   font-family: var(--font-titulos);
   font-size: clamp(3rem, 5vw, 6rem); /* corrigido: min < ideal < max */
   font-weight: 700;
-  color: var(--off-white);
+  color: var(--texto);
   line-height: 1.2;
   text-align: left;
   padding-left: 2rem;
@@ -663,7 +721,7 @@ a.project-link:hover::after{
     font-size: clamp(5rem, 6vw, 9rem);
   }
 
-  .hero-text p {
+  .hero-text .hero-role {
     font-size: clamp(1.2rem, 1.5vw, 2rem);
   }
 
@@ -707,7 +765,8 @@ a.project-link:hover::after{
     font-size: 0.9rem;
   }
   
-  .nav-links a {
+  .nav-links a,
+  .nav-links button {
     padding: 0.5rem;
   }
 }
@@ -731,9 +790,13 @@ a.project-link:hover::after{
     font-size: 5rem;
   }
 
-  .hero-text p{
+  .hero-text .hero-role{
     font-size: 1rem;
-    margin-bottom: 2rem;
+  }
+
+  .hero-text .hero-tagline {
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
   }
 
   .hero-img{
@@ -756,8 +819,15 @@ a.project-link:hover::after{
     height: 2rem !important;
   }
 
-  .resume-link {
+  .hero-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
     margin-top: 1.25rem;
+  }
+
+  .hero-actions .resume-link {
+    width: min(100%, 16rem);
   }
 }
 

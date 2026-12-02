@@ -1,54 +1,68 @@
-import React from 'react';
-import { useState } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 
-function Header({ setSection }) {
-
-    const [activeSection, setActiveSection] = useState('home');
-
-    const handleClick = (section) => {
-    setActiveSection(section);  // atualiza o estado local
-    setSection(section);         // atualiza o estado do App
-    };
+function Header({ activeSection, setSection }) {
+    const { language, setLanguage, t } = useLanguage();
 
     return(
     <header className="cabecalho">
       <div className="logo">
-        <img src="favicon.svg" alt="logo" />
-        Camila Silva
+        <img src="favicon.svg" alt="" />
+        {t.nav.brand}
       </div>
       <nav>
         <ul className="nav-links">
           <li>
-            <a 
-              onClick={() => handleClick('home')}
+            <button
+              type="button"
+              onClick={() => setSection('home')}
               className={activeSection === 'home' ? 'active' : ''}
+              aria-current={activeSection === 'home' ? 'page' : undefined}
             >
-              Home
-            </a>
+              {t.nav.home}
+            </button>
           </li>
           <li>
-            <a 
-              onClick={() => handleClick('about')}
+            <button
+              type="button"
+              onClick={() => setSection('about')}
               className={activeSection === 'about' ? 'active' : ''}
+              aria-current={activeSection === 'about' ? 'page' : undefined}
             >
-              Sobre Mim
-            </a>
+              {t.nav.about}
+            </button>
           </li>
           <li>
-            <a 
-              onClick={() => handleClick('projects')}
+            <button
+              type="button"
+              onClick={() => setSection('projects')}
               className={activeSection === 'projects' ? 'active' : ''}
+              aria-current={activeSection === 'projects' ? 'page' : undefined}
             >
-              Projetos
-            </a>
+              {t.nav.projects}
+            </button>
           </li>
           <li>
-            <a 
-              onClick={() => handleClick('contact')}
+            <button
+              type="button"
+              onClick={() => setSection('contact')}
               className={activeSection === 'contact' ? 'active' : ''}
+              aria-current={activeSection === 'contact' ? 'page' : undefined}
             >
-              Contato
-            </a>
+              {t.nav.contact}
+            </button>
+          </li>
+          <li>
+            <button
+              className="language-switch"
+              type="button"
+              onClick={() => setLanguage(language === 'pt' ? 'en' : 'pt')}
+              aria-label={t.nav.toggleLanguage}
+              aria-pressed={language === 'en'}
+            >
+              <span className={language === 'pt' ? 'current' : ''}>{t.nav.languagePortuguese}</span>
+              <span aria-hidden="true"> | </span>
+              <span className={language === 'en' ? 'current' : ''}>{t.nav.languageEnglish}</span>
+            </button>
           </li>
         </ul>
       </nav>
